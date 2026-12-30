@@ -7,7 +7,7 @@
     <title>Jan Mark Rastica - Portfolio</title>
     <style>
         /* ==========================================================================
-            0. COLOR THEME VARIABLES (Default: Bright / Light Mode)
+0. COLOR THEME VARIABLES (Default: Bright / Light Mode)
             ========================================================================== */
         :root {
             --bg-main: #f8fafc;
@@ -39,7 +39,7 @@
         }
 
         /* ==========================================================================
-            1. HERO HEADER (Document Title)
+1. HERO HEADER (Document Title)
             ========================================================================== */
         .page-header {
             position: sticky;
@@ -72,7 +72,7 @@
         }
 
         /* ==========================================================================
-            2. GLOBAL & SCROLL SETTINGS
+2. GLOBAL & SCROLL SETTINGS
             ========================================================================== */
         html {
             scroll-behavior: smooth;
@@ -84,15 +84,16 @@
             background-color: var(--bg-main);
             color: var(--text-main);
             line-height: 1.6;
+            overflow-x: hidden;
             transition: background-color 0.3s, color 0.3s;
         }
 
         article[id], h1[id], h2[id], section[id] {
-            scroll-margin-top: 10rem; 
+            scroll-margin-top: 15rem;
         }
 
         /* ==========================================================================
-            3. DAY/NIGHT TOGGLE BUTTON
+3. DAY/NIGHT TOGGLE BUTTON
             ========================================================================== */
         .theme-toggle-btn {
             position: fixed;
@@ -126,7 +127,7 @@
         }
 
         /* ==========================================================================
-            4. FIXED SIDEBAR LAYOUT
+4. FIXED SIDEBAR LAYOUT
             ========================================================================== */
         .sidebar {
             position: fixed;
@@ -144,7 +145,7 @@
         }
 
         /* ==========================================================================
-            5. TOGGLE MECHANISMS (HOVER + CLICK)
+5. TOGGLE MECHANISMS (HOVER + CLICK)
             ========================================================================== */
         @media (hover: hover) {
             .sidebar:hover {
@@ -184,13 +185,13 @@
         }
 
         /* ==========================================================================
-            6. HIERARCHICAL INDEX MENU
+6. HIERARCHICAL INDEX MENU
             ========================================================================== */
         .sidebar-content {
             padding: 2rem 1.5rem;
             height: 100vh;
             box-sizing: border-box;
-            overflow-y: auto; 
+            overflow-y: auto;
             scrollbar-width: thin;
             scrollbar-color: var(--border-color) transparent;
         }
@@ -258,7 +259,66 @@
         }
 
         /* ==========================================================================
-            7. MAIN PAGE CONTENT STYLES
+6.5 NEWS BANNER TICKER (BELOW HERO HEADER)
+            ========================================================================== */
+        #community_badge {
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 14px var(--shadow-color);
+            padding: 0.85rem 0;
+            transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .badge-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 28px;
+            width: max-content;
+            will-change: transform;
+            animation: badgeTicker 18s linear infinite;
+            animation-fill-mode: both;
+        }
+
+        #community_badge:hover .badge-track {
+            animation-play-state: paused;
+        }
+
+        .badge-track a {
+            display: flex;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+
+        .badge-track img {
+            display: block;
+            height: 72px;
+            width: auto;
+            border-radius: 6px;
+        }
+
+        @keyframes badgeTicker {
+            0% {
+                transform: translateX(100vw);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .badge-track {
+                animation: none;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        /* ==========================================================================
+7. MAIN PAGE CONTENT STYLES
             ========================================================================== */
         .content-container {
             margin-left: auto;
@@ -342,28 +402,6 @@
         .certificate-card a:hover {
             text-decoration: underline;
         }
-
-        #community_badge {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-        }
-        
-        #community_badge a {
-            display: flex;
-            align-items: center;
-            flex: 0 0 auto;
-        }
-        
-        #community_badge img {
-            display: block;
-            height: 80px;
-            width: auto;
-            max-width: 100%;
-            border-radius: 6px;
-        }
     </style>
 </head>
 <body>
@@ -388,9 +426,23 @@
         <p>Welcome to my GitHub Page! This is the collection of my projects.</p>
     </header>
 
+    <!-- NEWS BANNER TICKER (BELOW HERO HEADER) -->
+    <article id="community_badge" aria-label="Badges and certifications">
+        <div class="badge-track">
+            <a href="https://datatalks.club/" target="_blank" rel="noopener noreferrer">
+                <img src="images/dtc-community-member.svg" alt="I'm learning at DataTalks.Club">
+            </a>
+            <a href="https://cs50.harvard.edu/certificates/4c22e623-2dc0-4973-9494-1a4d3008dde0" target="_blank" rel="noopener noreferrer">
+                <img src="images/cs50p-certificate.jpg" alt="CS50P Certificate">
+            </a>
+            <a href="https://www.coursera.org/account/accomplishments/professional-cert/L7RGNBR609S8" target="_blank" rel="noopener noreferrer">
+                <img src="images/google_data_analytics-certificate.jpg" alt="Google Data Analytics Professional Certificate">
+            </a>
+        </div>
+    </article>
+
     <!-- HIDDEN CHECKBOX FOR MOBILE TOGGLE -->
     <input type="checkbox" id="sidebar-toggle" hidden>
-
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -406,7 +458,7 @@
             <details class="article-accordion" open>
                 <summary><a href="#top">Top</a></summary>
             </details>
-            
+
             <details class="article-accordion" open>
                 <summary><a href="#videos">Videos</a></summary>
                 <ul class="section-list">
@@ -435,26 +487,15 @@
             </details>
         </nav>
     </aside>
-<!-- MAIN CONTENT -->
+
+    <!-- MAIN CONTENT -->
     <main class="content-container">
 
         <article id="top" class="article-card">
             <h3>You may hover on the navigation menu on the left portion of this page.</h3>
         </article>
 
-        <article id="community_badge" class="article-card0">
-            <a href="https://datatalks.club/" target="_blank" rel="noopener noreferrer">
-                <img src="images/dtc-community-member.svg" width="280" height="80" alt="I'm learning at DataTalks.Club">
-            </a>
-            <a href="https://cs50.harvard.edu/certificates/4c22e623-2dc0-4973-9494-1a4d3008dde0" target="_blank" rel="noopener noreferrer">
-                <img src="images/cs50p-certificate.jpg" alt="CS50P Certificate">
-            </a>
-            <a href="https://www.coursera.org/account/accomplishments/professional-cert/L7RGNBR609S8" target="_blank" rel="noopener noreferrer">
-                <img src="images/google_data_analytics-certificate.jpg" alt="Google Data Analytics Professional Certificate">
-            </a>           
-        </article>
-
-        <article  id="videos" class="article-card0">
+        <article id="videos" class="article-card0">
             <article id="cs50p" class="article-card">
                 <h1>HarvardX CS50P Final Project</h1>
                 <h2>Alter Course Assistant</h2>
@@ -462,7 +503,7 @@
             </article>
         </article>
 
-        <article  id="certificates" class="article-card0">
+        <article id="certificates" class="article-card0">
             <article id="certificate_cs50p" class="certificate-card">
                 <h1>HarvardX CS50P Certificate</h1>
                 <a href="https://cs50.harvard.edu/certificates/4c22e623-2dc0-4973-9494-1a4d3008dde0" target="_blank" rel="noopener noreferrer">
@@ -474,7 +515,7 @@
                     </a>
                 </p>
             </article>
-    
+
             <article id="certificate_google_data_analytics" class="certificate-card">
                 <h1>Google Data Analytics Professional Certificate</h1>
                 <a href="https://www.coursera.org/account/accomplishments/professional-cert/L7RGNBR609S8" target="_blank" rel="noopener noreferrer">
@@ -488,14 +529,14 @@
             </article>
         </article>
 
-        <article  id="web_pages" class="article-card0">
+        <article id="web_pages" class="article-card0">
             <article id="nursing_reviewer" class="article-card">
                 <h1>Nursing Reviewer - Flash Cards</h1>
                 <h3>
                     <a href="nursing_reviewer.html" target="_blank" rel="noopener noreferrer">Click here to open.</a>
                 </h3>
             </article>
-    
+
             <article id="draft_libacao_childrens_code" class="article-card">
                 <h1>Draft Libacao Children's Code</h1>
                 <h3>
@@ -524,7 +565,7 @@
         themeToggleBtn.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
             const isDarkMode = document.body.classList.contains('dark-mode');
-            
+
             if (isDarkMode) {
                 moonIcon.style.display = 'none';
                 sunIcon.style.display = 'block';
