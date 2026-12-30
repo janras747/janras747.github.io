@@ -80,6 +80,7 @@
 
         body {
             margin: 0;
+            padding-bottom: 7.5rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-main);
             color: var(--text-main);
@@ -89,7 +90,7 @@
         }
 
         article[id], h1[id], h2[id], section[id] {
-            scroll-margin-top: 15rem;
+            scroll-margin-top: 10rem;
         }
 
         /* ==========================================================================
@@ -259,15 +260,22 @@
         }
 
         /* ==========================================================================
-6.5 NEWS BANNER TICKER (BELOW HERO HEADER)
+6.5 NEWS BANNER TICKER (ANCHORED AT BOTTOM)
             ========================================================================== */
         #community_badge {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 850;
             width: 100%;
             overflow: hidden;
-            background-color: var(--bg-card);
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 4px 14px var(--shadow-color);
-            padding: 0.85rem 0;
+            background-color: var(--bg-header);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -4px 14px var(--shadow-color);
+            padding: 0.65rem 0;
             transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
         }
 
@@ -402,24 +410,6 @@
         .certificate-card a:hover {
             text-decoration: underline;
         }
-
-        .page-header {
-            position: sticky;
-            top: 0;
-            z-index: 900;
-        }
-        
-        #community_badge {
-            position: sticky;
-            top: var(--header-height, 132px); /* adjust if your header is taller/shorter */
-            z-index: 850;
-            width: 100%;
-            overflow: hidden;
-            background-color: var(--bg-card);
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 4px 14px var(--shadow-color);
-            padding: 0.85rem 0;
-        }
     </style>
 </head>
 <body>
@@ -443,21 +433,6 @@
         <h1>Jan Mark Rastica</h1>
         <p>Welcome to my GitHub Page! This is the collection of my projects.</p>
     </header>
-
-    <!-- NEWS BANNER TICKER (BELOW HERO HEADER) -->
-    <article id="community_badge" aria-label="Badges and certifications">
-        <div class="badge-track">
-            <a href="https://datatalks.club/" target="_blank" rel="noopener noreferrer">
-                <img src="images/dtc-community-member.svg" alt="I'm learning at DataTalks.Club">
-            </a>
-            <a href="https://cs50.harvard.edu/certificates/4c22e623-2dc0-4973-9494-1a4d3008dde0" target="_blank" rel="noopener noreferrer">
-                <img src="images/cs50p-certificate.jpg" alt="CS50P Certificate">
-            </a>
-            <a href="https://www.coursera.org/account/accomplishments/professional-cert/L7RGNBR609S8" target="_blank" rel="noopener noreferrer">
-                <img src="images/google_data_analytics-certificate.jpg" alt="Google Data Analytics Professional Certificate">
-            </a>
-        </div>
-    </article>
 
     <!-- HIDDEN CHECKBOX FOR MOBILE TOGGLE -->
     <input type="checkbox" id="sidebar-toggle" hidden>
@@ -565,6 +540,21 @@
 
     </main>
 
+    <!-- NEWS BANNER TICKER (ANCHORED AT BOTTOM) -->
+    <article id="community_badge" aria-label="Badges and certifications">
+        <div class="badge-track">
+            <a href="https://datatalks.club/" target="_blank" rel="noopener noreferrer">
+                <img src="images/dtc-community-member.svg" alt="I'm learning at DataTalks.Club">
+            </a>
+            <a href="https://cs50.harvard.edu/certificates/4c22e623-2dc0-4973-9494-1a4d3008dde0" target="_blank" rel="noopener noreferrer">
+                <img src="images/cs50p-certificate.jpg" alt="CS50P Certificate">
+            </a>
+            <a href="https://www.coursera.org/account/accomplishments/professional-cert/L7RGNBR609S8" target="_blank" rel="noopener noreferrer">
+                <img src="images/google_data_analytics-certificate.jpg" alt="Google Data Analytics Professional Certificate">
+            </a>
+        </div>
+    </article>
+
     <!-- THEME TOGGLE SCRIPT -->
     <script>
         const themeToggleBtn = document.getElementById('themeToggleBtn');
@@ -594,17 +584,6 @@
                 localStorage.setItem('theme', 'light');
             }
         });
-
-        const pageHeader = document.querySelector('.page-header');
-        function syncHeaderOffset() {
-            if (!pageHeader) return;
-            document.documentElement.style.setProperty(
-                '--header-height',
-                `${Math.ceil(pageHeader.getBoundingClientRect().height)}px`
-            );
-        }
-        syncHeaderOffset();
-        window.addEventListener('resize', syncHeaderOffset);
     </script>
 
 </body>
