@@ -45,11 +45,11 @@
             position: sticky;
             top: 0;
             z-index: 900;
-            padding: 0.8rem 2rem;
+            padding: 0.45rem 1.5rem;
             background-color: var(--bg-header);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border-top: 4px solid var(--accent-color);
+            border-top: 3px solid var(--accent-color);
             border-bottom: 1px solid var(--border-color);
             text-align: center;
             transition: background-color 0.3s, border-color 0.3s;
@@ -57,15 +57,17 @@
 
         .page-header h1 {
             color: var(--text-heading);
-            font-size: 2.2rem;
-            margin: 0 0 0.5rem 0;
+            font-size: 1.65rem;
+            line-height: 1.15;
+            margin: 0 0 0.15rem 0;
             font-weight: 700;
             transition: color 0.3s;
         }
 
         .page-header p {
             color: var(--text-muted);
-            font-size: 1.1rem;
+            font-size: 0.95rem;
+            line-height: 1.25;
             margin: 0;
             text-align: center;
             transition: color 0.3s;
@@ -80,7 +82,7 @@
 
         body {
             margin: 0;
-            padding-bottom: 7.5rem;
+            padding-bottom: 5rem;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-main);
             color: var(--text-main);
@@ -90,7 +92,7 @@
         }
 
         article[id], h1[id], h2[id], section[id] {
-            scroll-margin-top: 10rem;
+            scroll-margin-top: 7.5rem;
         }
 
         /* ==========================================================================
@@ -98,14 +100,14 @@
             ========================================================================== */
         .theme-toggle-btn {
             position: fixed;
-            top: 12px;
+            top: 10px;
             right: 20px;
             z-index: 1001;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             padding: 0;
             border-radius: 50%;
             background-color: var(--bg-card);
@@ -121,8 +123,8 @@
         }
 
         .theme-toggle-btn svg {
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             display: block;
             fill: currentColor;
         }
@@ -260,7 +262,7 @@
         }
 
         /* ==========================================================================
-6.5 NEWS BANNER TICKER (ANCHORED AT BOTTOM)
+6.5 NEWS BANNER TICKER (TRANSPARENT, TIGHTENED AT BOTTOM)
             ========================================================================== */
         #community_badge {
             position: fixed;
@@ -269,20 +271,20 @@
             right: 0;
             z-index: 850;
             width: 100%;
+            height: 64px;
             overflow: hidden;
-            background-color: var(--bg-header);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-top: 1px solid var(--border-color);
-            box-shadow: 0 -4px 14px var(--shadow-color);
-            padding: 0.65rem 0;
-            transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            pointer-events: none;
         }
 
         .badge-track {
             display: inline-flex;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
+            height: 100%;
             width: max-content;
             will-change: transform;
             animation: badgeTicker 18s linear infinite;
@@ -296,14 +298,17 @@
         .badge-track a {
             display: flex;
             align-items: center;
+            height: 100%;
             flex: 0 0 auto;
+            pointer-events: auto;
         }
 
         .badge-track img {
             display: block;
-            height: 72px;
+            height: 64px;
             width: auto;
             border-radius: 6px;
+            box-shadow: 0 3px 10px var(--shadow-color);
         }
 
         @keyframes badgeTicker {
@@ -316,6 +321,11 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+            #community_badge {
+                height: auto;
+                pointer-events: auto;
+            }
+
             .badge-track {
                 animation: none;
                 display: flex;
@@ -332,7 +342,7 @@
             margin-left: auto;
             margin-right: auto;
             max-width: 800px;
-            padding: 4rem 2rem;
+            padding: 2.5rem 2rem 3rem 2rem;
         }
 
         .article-card0 {
@@ -540,7 +550,7 @@
 
     </main>
 
-    <!-- NEWS BANNER TICKER (ANCHORED AT BOTTOM) -->
+    <!-- NEWS BANNER TICKER (TRANSPARENT, ANCHORED AT BOTTOM) -->
     <article id="community_badge" aria-label="Badges and certifications">
         <div class="badge-track">
             <a href="https://datatalks.club/" target="_blank" rel="noopener noreferrer">
