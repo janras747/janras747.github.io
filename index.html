@@ -402,6 +402,24 @@
         .certificate-card a:hover {
             text-decoration: underline;
         }
+
+        .page-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+        
+        #community_badge {
+            position: sticky;
+            top: var(--header-height, 132px); /* adjust if your header is taller/shorter */
+            z-index: 850;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 14px var(--shadow-color);
+            padding: 0.85rem 0;
+        }
     </style>
 </head>
 <body>
@@ -576,6 +594,17 @@
                 localStorage.setItem('theme', 'light');
             }
         });
+
+        const pageHeader = document.querySelector('.page-header');
+        function syncHeaderOffset() {
+            if (!pageHeader) return;
+            document.documentElement.style.setProperty(
+                '--header-height',
+                `${Math.ceil(pageHeader.getBoundingClientRect().height)}px`
+            );
+        }
+        syncHeaderOffset();
+        window.addEventListener('resize', syncHeaderOffset);
     </script>
 
 </body>
