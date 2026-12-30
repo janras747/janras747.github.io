@@ -345,14 +345,24 @@
 
         #community_badge {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             align-items: center;
+            gap: 16px;
+        }
+        
+        #community_badge a {
+            display: flex;
+            align-items: center;
+            flex: 0 0 auto;
         }
         
         #community_badge img {
             display: block;
+            height: 80px;
+            width: auto;
             max-width: 100%;
-            height: auto;
+            border-radius: 6px;
         }
     </style>
 </head>
@@ -425,8 +435,7 @@
             </details>
         </nav>
     </aside>
-
-    <!-- MAIN CONTENT -->
+<!-- MAIN CONTENT -->
     <main class="content-container">
 
         <article id="top" class="article-card">
@@ -438,10 +447,10 @@
                 <img src="images/dtc-community-member.svg" width="280" height="80" alt="I'm learning at DataTalks.Club">
             </a>
             <a href="https://cs50.harvard.edu/certificates/4c22e623-2dc0-4973-9494-1a4d3008dde0" target="_blank" rel="noopener noreferrer">
-                <img src="images/cs50p-certificate.jpg" width="140" height="80" alt="CS50P Certificate">
+                <img src="images/cs50p-certificate.jpg" alt="CS50P Certificate">
             </a>
             <a href="https://www.coursera.org/account/accomplishments/professional-cert/L7RGNBR609S8" target="_blank" rel="noopener noreferrer">
-                <img src="images/google_data_analytics-c-certificate.jpg" width="140" height="80" alt="Google Data Analytics Professional Certificate">
+                <img src="images/google_data_analytics-certificate.jpg" alt="Google Data Analytics Professional Certificate">
             </a>           
         </article>
 
