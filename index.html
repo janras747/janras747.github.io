@@ -392,11 +392,31 @@
         .ytvid {
             display: block;
             margin: 0 auto;
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            aspect-ratio: 16 / 9;
             background-color: var(--bg-card);
             border-radius: 12px;
             border: 1px solid var(--border-color);
             box-shadow: 0 4px 20px var(--shadow-color);
             transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        @media (max-width: 600px) {
+            .content-container {
+                padding: 1.25rem 0.75rem;
+            }
+            .article-card,
+            .article-card0,
+            .certificate-card {
+                padding: 1.15rem;
+                margin-bottom: 1.5rem;
+            }
+            .article-card h1 {
+                font-size: 1.35rem;
+                overflow-wrap: anywhere;
+            }
         }
 
         .certificate-card {
